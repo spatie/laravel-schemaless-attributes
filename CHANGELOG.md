@@ -2,6 +2,13 @@
 
 All notable changes to `laravel-schemaless-attributes` will be documented in this file
 
+## 2.6.1 - 2026-12-18
+
+### What's Changed
+
+- Fix valid JSON strings containing unescaped URLs, Unicode, or whitespace being stored as `null` in [#126](https://github.com/spatie/laravel-schemaless-attributes/pull/126).
+- Preserve the encoding of previously supported values and the runtime requirements from 2.6.0.
+
 ## 2.6.0 - 2026-02-21
 
 ### What's Changed
