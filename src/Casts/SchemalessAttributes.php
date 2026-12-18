@@ -51,12 +51,6 @@ class SchemalessAttributes implements CastsAttributes
             return false;
         }
 
-        $array = json_decode($value, true);
-
-        if (! is_array($array)) {
-            return false;
-        }
-
-        return $value === json_encode($array);
+        return is_array(json_decode($value, true));
     }
 }
