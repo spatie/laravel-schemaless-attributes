@@ -459,3 +459,13 @@ test('an schemaless attribute can be set if the hasSchemalessAttribute trait is 
 
     expect($this->testModelUsedTrait->schemaless_attributes->name)->toEqual('value');
 });
+
+it('can save schemaless attributes from valid JSON that PHP would encode differently', function (string $json, array $expected) {
+    $testModel = TestModel::create(['schemaless_attributes' => $json]);
+
+    expect($testModel->fresh()->schemaless_attributes->all())->toEqual($expected);
+})->with([
+    'unescaped slashes' => ['{"url":"https://spatie.be"}', ['url' => 'https://spatie.be']],
+    'unescaped unicode' => ['{"name":"Café"}', ['name' => 'Café']],
+    'whitespace' => ['{"name": "value"}', ['name' => 'value']],
+]);
