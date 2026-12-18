@@ -463,9 +463,33 @@ test('an schemaless attribute can be set if the hasSchemalessAttribute trait is 
 it('can save schemaless attributes from valid JSON that PHP would encode differently', function (string $json, array $expected) {
     $testModel = TestModel::create(['schemaless_attributes' => $json]);
 
-    expect($testModel->fresh()->schemaless_attributes->all())->toEqual($expected);
+    expect($testModel->getRawOriginal('schemaless_attributes'))->toBe($json)
+        ->and($testModel->fresh()->schemaless_attributes->all())->toEqual($expected);
 })->with([
     'unescaped slashes' => ['{"url":"https://spatie.be"}', ['url' => 'https://spatie.be']],
     'unescaped unicode' => ['{"name":"Café"}', ['name' => 'Café']],
     'whitespace' => ['{"name": "value"}', ['name' => 'value']],
+    'JSON array' => ['["https://spatie.be", "Café", false, 17]', ['https://spatie.be', 'Café', false, 17]],
+    'empty object' => ['{}', []],
+    'numeric object keys' => ['{"0":"zero","1":"one"}', ['zero', 'one']],
+]);
+
+it('preserves the encoding of previously supported values', function (mixed $value, string $json, array $expected) {
+    $testModel = TestModel::create(['schemaless_attributes' => $value]);
+
+    expect($testModel->getRawOriginal('schemaless_attributes'))->toBe($json)
+        ->and($testModel->fresh()->schemaless_attributes->all())->toEqual($expected);
+})->with([
+    'PHP array' => [
+        ['url' => 'https://spatie.be', 'name' => 'Café', 'enabled' => false, 'count' => 17],
+        '{"url":"https:\/\/spatie.be","name":"Caf\u00e9","enabled":false,"count":17}',
+        ['url' => 'https://spatie.be', 'name' => 'Café', 'enabled' => false, 'count' => 17],
+    ],
+    'canonical JSON object' => [
+        '{"url":"https:\/\/spatie.be","name":"Caf\u00e9"}',
+        '{"url":"https:\/\/spatie.be","name":"Caf\u00e9"}',
+        ['url' => 'https://spatie.be', 'name' => 'Café'],
+    ],
+    'canonical JSON array' => ['[17,"two",false,null]', '[17,"two",false,null]', [17, 'two', false, null]],
+    'empty PHP array' => [[], '[]', []],
 ]);
