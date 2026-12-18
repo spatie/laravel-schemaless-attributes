@@ -15,7 +15,7 @@ $yourModel->extra_attributes->name; // returns 'value'
 
 // you can also use the array approach
 $yourModel->extra_attributes['name'] = 'value';
-$yourModel->extra_attributes['name'] // returns 'value'
+$yourModel->extra_attributes['name']; // returns 'value'
 
 // setting multiple values in one go
 $yourModel->extra_attributes = [
@@ -38,8 +38,8 @@ $yourModel->extra_attributes->get('non_existing', 'default'); // returns 'defaul
 // it has a modelScope to retrieve all models with the given schemaless attributes
 $yourModel->withSchemalessAttributes(['name' => 'value', 'name2' => 'value2'])->get();
 
-// delete key & value
-$yourModel->extra_attributes->forget('key');
+// remove the attribute added with set()
+$yourModel->extra_attributes->forget('han');
 ```
 
 ## Support us
