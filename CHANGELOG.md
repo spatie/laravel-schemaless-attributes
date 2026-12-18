@@ -2,6 +2,19 @@
 
 All notable changes to `laravel-schemaless-attributes` will be documented in this file
 
+## 2.6.1 - 2026-12-18
+
+### What changed
+
+- Fix valid JSON strings containing unescaped URLs, Unicode, or whitespace being stored as `null` in #126. Thanks @codemaster844!
+- Add regression coverage for unchanged JSON encoding, arrays, empty objects, and numeric object keys.
+
+Previously supported values keep their existing encoding. Invalid and scalar values keep their existing behavior.
+
+This patch was released from `release/2.6.1`, based on 2.6.0, and retains 2.6.0’s PHP and Laravel runtime requirements. Main’s unreleased requirement changes are excluded.
+
+**Full changelog**: https://github.com/spatie/laravel-schemaless-attributes/compare/2.6.0...2.6.1
+
 ## 2.6.0 - 2026-02-21
 
 ### What's Changed
